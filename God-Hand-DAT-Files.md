@@ -38,6 +38,23 @@ OFFSETS_END_ADRESSES.add(DFL);
 
 _Where `OFFSETS_END_ADRESSES` is a UInt List where all the end of the offsets are stored, and `i` is the current file offset._
 
+The file formats are identified, but there's no names for them, because dat files it's based on indexing.
+TO get the file format, you gotta iterate again.
+
+```
+for(int i = SO + (FL * 4); i < EO + (FL * 4); i+=4)
+    OFFSETS_STRING.add(GetString(i,4))
+```
+
+_Where `OFFSETS_STRING` is a String List where all the file formats are stored. the file formats always store a 4 length string._
+
+And, to save the file:
+
+```
+for(int i = 0; i < OFFSETS_ADRESSES; i+=1)
+    saveFile(OFFSETS_ADRESSES[i], OFFSETS_END_ADRESSES[i], OFFSETS_STRING[i]);
+```
+_Where `saveFile` is a function that saves a file going from offset **A** to offset **B** of the dat file with the format name of **C**._
 |     0x00      |      0x04     |     0x08      |      0xC      |
 | ------------- | ------------- | ------------- | ------------- |
 |**FL** (UInt32)| Content Cell  | Content Cell  | Content Cell  |
