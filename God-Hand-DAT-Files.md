@@ -61,5 +61,5 @@ _Where `saveFile` is a function that saves a file going from offset **A** to off
 The dat type 1 is just like 0, but with some changes.
 |     0x00      |      0x04     |     0x08      |      0xC      |
 | ------------- | ------------- | ------------- | ------------- |
-|     0000      | IDV1(UInt32)  | IDV2(UInt32)  | IDV3(UInt32)  |
+|     0 0 0 0   | IDV1(UInt32)  | IDV2(UInt32)  | IDV3(UInt32)  |
 | SDFL(UInt32)  | 
