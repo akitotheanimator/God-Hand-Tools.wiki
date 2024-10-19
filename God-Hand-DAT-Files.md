@@ -3,7 +3,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 
 
 # DAT Type 0
-`#ffffff`The most common type for a DAT. It is encountered on Game Model dats. Personally, i like to call it GPFs.
+> [!NOTE]The most common type for a DAT. It is encountered on Game Model dats. Personally, i like to call it GPFs.
 |     0x00      |
 | ------------- |
 |`FL` **(UInt32)**|
