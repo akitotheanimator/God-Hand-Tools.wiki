@@ -11,8 +11,8 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >The adresses from all of the files in the container is gathered like this:
 >
 >```
->SO = 0x04
->EO = (FL * 0x04) + SO
+>SO = 4
+>EO = (FL * 4) + SO
 >```
 >
 >_Where `SO` is the Starting Offset, and `EO` is the Ending Offset._
