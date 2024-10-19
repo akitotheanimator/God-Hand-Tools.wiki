@@ -123,10 +123,10 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >Wildly different from both type 0 and type 1.
 >
 >
->|     0        |     4        |     8        |     12        |
+>|     0        |     4        |     8        |     12       |
 >| -------------| -------------| -------------| -------------|
->|     NULL     |     NULL     |     NULL     |     NULL     |
->|     NULL     |     NULL     |     NULL     |     NULL     |
+>|     NULL     |  MSO(UInt32) | SSSO(UInt32) | SSEO(UInt32) |
+>| FSPO(UInt32) |     NS       |     NS       | FEPO(UInt32) |
 >
 >Where:
 >* `FRO` is the adress that the dat offsets starts.
