@@ -10,8 +10,10 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >| ------------- |
 >|`FL` **(UInt32)**|
 >
-
->_Where `FL` is how much files the .DAT contains._
+>to determine if this is a type 0 dat, check if the uint32 in offset 4 of the file 
+>points to a blank byte space.
+>
+>Where `FL` is how much files the .DAT contains._
 >The adresses from all of the files in the container is gathered like this:
 >
 >```
@@ -68,7 +70,9 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >DATs type 1 are just like DATs type 0, but with some changes.
 >
 >
->|     0         |      4        |     8         |      12       |
->| ------------- | ------------- | ------------- | ------------- |
->|     N         | IDV1(UInt32)  | IDV2(UInt32)  | IDV3(UInt32)  |
+>|     0         |      4        |
+>| ------------- | ------------- |
+>|     N         | IDV1(UInt32)  |
 >| SDFL(UInt32)  | 
+
+to 
