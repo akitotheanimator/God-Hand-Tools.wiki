@@ -180,4 +180,4 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >then the sort should be like this:
 >* 29
 >* 46.
->and after gathering and sorting all the adresses correctly, just save them.
+>and after gathering and sorting all the adresses correctly, just save the files.
