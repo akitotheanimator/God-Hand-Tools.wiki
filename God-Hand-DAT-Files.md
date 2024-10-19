@@ -71,5 +71,4 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >|     0         |      4        |     8         |      12       |
 >| ------------- | ------------- | ------------- | ------------- |
 >|     N         | IDV1(UInt32)  | IDV2(UInt32)  | IDV3(UInt32)  |
->| ------------- | ------------- | ------------- | ------------- |
 >| SDFL(UInt32)  | 
