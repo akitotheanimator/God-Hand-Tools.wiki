@@ -18,11 +18,15 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >* The packed files measure has to be calculated from the adress that offset 16 points to.
 >
 >### Type 2 (PEF)
->* Offset 4, 8 and 12 returns a adress that point to blank uint32 bytes.
->* The offsets list start from offset 16.
->* The packed files measure has to be calculated from the adress that offset 16 points to.
+>* I have no clue what the first 4 bytes are.
+>* The offset 4 points to the start of the MOT Adresses.
+>* The offset 8 points to a string section which tells the *el* DATs used in the MOT's.
+>* The offset 12 points to the end of the string section.
+>* The offset 16 points to the start of the MOT Files datas.
+>* The offset 28 points to the end of the MOT Files datas.
 >
->With these, you can calculate and determine the type of each dat.
+> With these informations, you can calculate and determine the type of each dat.
+>
 >
 Now that you know which type is the DAT you're using in, we can check how they're calculated.
 
