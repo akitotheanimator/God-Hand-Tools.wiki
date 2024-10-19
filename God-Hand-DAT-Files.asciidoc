@@ -12,7 +12,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >
 >```
 >SO = 4
->EO = (FL[^1] * 4) + SO
+>EO = (FL * 4) + SO
 >```
 >
 >_Where `SO` is the Starting Offset, and `EO` is the Ending Offset._
