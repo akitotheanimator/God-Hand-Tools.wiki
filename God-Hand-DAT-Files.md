@@ -9,8 +9,8 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >
 
 ```diff
-+ this text is highlighted in green
-- this text is highlighted in red
+this text is highlighted in green
+this text is highlighted in red
 ```
 
 
