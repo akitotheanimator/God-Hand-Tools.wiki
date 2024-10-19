@@ -12,7 +12,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >* The offsets list start from offset 4.
 >
 >### Type 1 (MPF)
->* The first 4 bytes of the file counts how many elements after the header contains. But these aren't the files. i have no clue what the offsets are.
+>* The first 4 bytes of the file counts how many _elements_ after the header contains. But these aren't the file adresses. i have no clue what the offsets are.
 >* Offset 4, 8 and 12 returns a adress that point to blank uint32 bytes.
 >* The offsets list start from offset 16.
 >* The packed files measure has to be calculated from the adress that offset 16 points to.
