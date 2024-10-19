@@ -136,4 +136,12 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >* `FEPO` is the File Ending Position Offset, which is where the MOT datas ends to be given.
 >* `NS` is the Offsets that *are not set to a specific value*, sometimes it's value is blank, but sometimes it can point to a .SEQ.
 >
->After determining the `FRO` value, the rest of the process is the same of DAT Type 0. But with the `FO` of *type 0 DAT* being the value of `FRO`.
+>After gathering these values, you will need to apply a series of rules to sucesfully gather all the offsets and file types.
+>First, iterate through the offset 16, until the offset `MSO`, adding 4 to each iteration.
+>```
+>for(int i = 16; i < MSO; i+=4)
+>```
+>Now, read each `i` offset and check if the value is higher than 1.
+>```
+>if(ReadUInt32(i) > 0)
+>```
