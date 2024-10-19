@@ -2,16 +2,17 @@ God hand has DAT files. Which each one store files inside, like a ZIP file.
 However, God hand doesn't stablish a format for it. the DAT files may vary a lot depending on the DAT version.
 
 
+># Determining which is the DAT type
+>there's several DAT types that GOD HAND utilizes. Some for models, some for maps.
 
 
+
+Now that you know which type is the DAT you're using in, we can check how they're calculated.
 ># DAT Type 0
 >The most common type for a DAT. It is encountered on Game Model dats. Personally, i like to call it GPFs.
 >|     0         |
 >| ------------- |
 >|`FL` **(UInt32)**|
->
->to determine if this is a type 0 dat, check if the uint32 in offset 4 of the file 
->points to a blank byte space.
 >
 >Where `FL` is how much files the .DAT contains._
 >The adresses from all of the files in the container is gathered like this:
