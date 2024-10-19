@@ -90,14 +90,6 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >_Where :_
 >* `OFFSETS_STRING` is a String List were all the file formats are stored. the file formats always store a 4 length string.
 >
->And, to save the file:
->
->```
->for(int i = 0; i < OFFSETS_ADRESSES; i+=1)
->    saveFile(OFFSETS_ADRESSES[i], OFFSETS_END_ADRESSES[i], OFFSETS_STRING[i]);
->```
->_Where :_
->* `saveFile` is a function that saves a file going from offset **A** to offset **B** of the dat file with the format name of **C**.
 
 
 
@@ -180,4 +172,16 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >then the sort should be like this:
 >* 29
 >* 46
->and after gathering and sorting all the adresses correctly, you can save the files by following type 0 file saving demontrastion.
+>and after gathering and sorting all the adresses correctly, you can save the files.
+
+
+
+
+>And, to save the file:
+>
+>```
+>for(int i = 0; i < OFFSETS_ADRESSES; i+=1)
+>    saveFile(OFFSETS_ADRESSES[i], OFFSETS_END_ADRESSES[i], OFFSETS_STRING[i]);
+>```
+>_Where :_
+>* `saveFile` is a function that saves a file going from offset **A** to offset **B** of the dat file with the format name of **C**.
