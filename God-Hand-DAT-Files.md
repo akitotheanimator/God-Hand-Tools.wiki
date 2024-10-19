@@ -1,5 +1,4 @@
 God hand has DAT files. Which each one store files inside, like a ZIP file.
-
 However, God hand doesn't stablish a format for it. the DAT files may vary a lot depending on the DAT version.
 
 
@@ -61,7 +60,6 @@ _Where `saveFile` is a function that saves a file going from offset **A** to off
 
 # DAT Type 1
 The dat type 1 is used to store maps and so. I call them MPFs.
-
 DATs type 1 are just like DATs type 0, but with some changes.
 
 
