@@ -6,7 +6,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >There's several DAT types that GOD HAND utilizes. Some for models, some for maps.
 >Here's some of the differences.
 >
-># Type 0 (GPF)
+>## Type 0 (GPF)
 >* The first 4 bytes of the file measures how much files are packed.
 >* Offset 4 return a adress that doesn't point to blank uint32 bytes.
 >* The offsets list start from offset 4.
