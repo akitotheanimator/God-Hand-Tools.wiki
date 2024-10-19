@@ -138,15 +138,15 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >
 >The type 2 DAT doesn't give you the packed file types, so you will need to find them by your own.
 >Luckly, the only two _"important"_ files in type 2 is the MOT's and the SEQ's.
->* 16 to MSO = SEQ Files.
->* MSO to SSSO = MOT Files.
->* SSEO to FSPO = MOT Files.
->* FEPO to FILE_SIE = other/misc/unrecognized.
+>* 16 to `MSO` = SEQ Files.
+>* `MSO` to `SSSO` = MOT Files.
+>* `SSEO `to `FSPO` = MOT Files.
+>* `FEPO` to FILE_SIZE_OR_MOT = other/misc/unrecognized.
 >
 >After gathering these values, you will need to apply a series of rules to sucesfully gather all the offsets.
 >
 >
->To gather the .SEQ files, iterate from offset 16 until offset `MSO`, adding 4 to each iteration.
+>To gather the .SEQ files offsets, iterate from offset 16 until offset `MSO`, adding 4 to each iteration.
 >```
 >for(int i = 16; i < MSO; i+=4)
 >```
@@ -154,4 +154,33 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >```
 >if(ReadUInt32(i) > 0 && ReadUInt32(i) != `FEPO`)
 >```
-that's how you gather the offsets of the SEQ files.
+>that's how you gather the offsets of the SEQ files.
+>
+
+
+
+
+>To gather the .MOT files offsets, you will need to make two iterations.
+>Firstly, iterate from offset `MSO` until offset `SSSO`, adding 4 to each iteration.
+>```
+>for(int i = MSO; i < SSSO; i+=4)
+>```
+>Apply the same rule of _"if > 0"_
+>```
+>if(ReadUInt32(i) > 0)
+>```
+>Secondly, iterate from offset `SSEO` until offset `FSPO`
+>```
+>for(int i = SSEO; i < FSPO; i+=4)
+>   if(ReadUInt32(i) > 0)
+>```
+>that's how you gather the offsets of the MOT files.
+>
+>`FEPO` is already a adress, so nothing need to be done.
+>To finish, Sort all of the adresses you've gathered based on offset number
+>i.e:
+>* if offset[0] = 46 
+>* and offset[1] = 29
+>then the sort should be like this:
+>* 29
+>* 46.
