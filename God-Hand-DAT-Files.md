@@ -134,6 +134,6 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >* `SSEO` is the String Section End Offset, which is when the string section stops.
 >* `FSPO` is the File Start Position Offset, which is where the MOT datas starts to be given.
 >* `FEPO` is the File Ending Position Offset, which is where the MOT datas ends to be given.
->* `NS` is the Offsets that *are not set to a specific value*
+>* `NS` is the Offsets that *are not set to a specific value*, sometimes it's value is blank, but sometimes it can point to a .SEQ.
 >
 >After determining the `FRO` value, the rest of the process is the same of DAT Type 0. But with the `FO` of *type 0 DAT* being the value of `FRO`.
