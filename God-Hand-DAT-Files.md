@@ -113,6 +113,6 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >| FRO(UInt32)  | 
 >
 >Where:
->* `FRO` = The adress that the dat offsets starts.
+>* `FRO` is the adress that the dat offsets starts.
 >
->after determining the `FRO`, the rest of the process is the same of DAT Type 0. But with the _FO_ of type 0 being the value of `FRO.
+>After determining the `FRO` value, the rest of the process is the same of DAT Type 0. But with the `FO` of *type 0 DAT* being the value of `FRO`.
