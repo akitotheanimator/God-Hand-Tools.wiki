@@ -2,7 +2,7 @@ God hand has DAT files. Which each one store files inside, like a ZIP file. \n
 However, God hand doesn't stablish a format for it. the DAT files may vary a lot depending on the DAT version.
 
 # DAT Type 0
-The most common type for a DAT. It is encountered on Game Model dats.
+The most common type for a DAT. It is encountered on Game Model dats. Personally, i like to call it GPFs.
 |     0x00      |
 | ------------- |
 |`FL` **(UInt32)**|
@@ -58,7 +58,8 @@ _Where `saveFile` is a function that saves a file going from offset **A** to off
 
 
 # DAT Type 1
-The dat type 1 is just like 0, but with some changes.
+The dat type 1 is used to store maps and so. I call them MPFs.
+DATs type 1 are just like DATs type 0, but with some changes.
 |     0x00      |      0x04     |     0x08      |      0xC      |
 | ------------- | ------------- | ------------- | ------------- |
 |     N   | IDV1(UInt32)  | IDV2(UInt32)  | IDV3(UInt32)  |
