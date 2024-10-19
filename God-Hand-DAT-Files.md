@@ -8,7 +8,10 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >|`FL` **(UInt32)**|
 >
 
-<code style="color : aqua">text</code>
+```diff
++ this text is highlighted in green
+- this text is highlighted in red
+```
 
 
 >_Where `FL` is how much files the .DAT contains._
