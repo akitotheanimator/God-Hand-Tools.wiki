@@ -6,7 +6,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 
 ># DAT Type 0
 >The most common type for a DAT. It is encountered on Game Model dats. Personally, i like to call it GPFs.
->|     0x00      |
+>|     0         |
 >| ------------- |
 >|`FL` **(UInt32)**|
 >
@@ -68,7 +68,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >DATs type 1 are just like DATs type 0, but with some changes.
 >
 >
->|     0x00      |      0x04     |     0x08      |      0xC      |
+>|     0         |      4        |     8         |      12       |
 >| ------------- | ------------- | ------------- | ------------- |
->|     N   | IDV1(UInt32)  | IDV2(UInt32)  | IDV3(UInt32)  |
+>|     N         | IDV1(UInt32)  | IDV2(UInt32)  | IDV3(UInt32)  |
 >| SDFL(UInt32)  | 
