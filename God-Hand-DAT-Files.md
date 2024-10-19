@@ -39,8 +39,7 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >|`FL` **(UInt32)**|
 >
 >_Where :_
-* `FL` is how much files the .DAT contains._
-* `FO` is the file start. in type 0, it is equals 0.
+>* `FL` is how much files the .DAT contains.
 >The adresses from all of the files in the container is gathered like this:
 >
 >```
@@ -49,8 +48,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >```
 >
 >_Where :_
-* `SO` is the Starting Offset
-* `EO` is the Ending Offset._
+>* `SO` is the Starting Offset
+>* `EO` is the Ending Offset.
+>* `FO` is the file start. in type 0, it is equals 0.
 >and while iterating though the offsets, it gathers the containing file offsets using the following formula:
 >
 >```
@@ -59,8 +59,8 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >```
 >
 >_Where_
-* `OFFSETS_ADRESSES` is a UInt List where all the offsets are stored
-* `i` is the current file offset._
+>* `OFFSETS_ADRESSES` is a UInt List where all the offsets are stored
+>* `i` is the current file offset.
 >`ReadUInt32` is a fictional function to return the UInt32 Value from the dat file at offset `i`.
 >
 >
@@ -73,7 +73,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >OFFSETS_END_ADRESSES.add(DFL);
 >```
 >
->_Where `OFFSETS_END_ADRESSES` is a UInt List where all the end of the offsets are stored, and `i` is the current file offset._
+>_Where :_
+>* `OFFSETS_END_ADRESSES` is a UInt List where all the end of the offsets are stored
+>* `i` is the current file offset.
 >
 >The file formats are identified, but there's no names for them, because dat files it's based on indexing.
 >TO get the file format, you gotta iterate again.
@@ -83,7 +85,8 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >    OFFSETS_STRING.add(GetString(i,4))
 >```
 >
->_Where `OFFSETS_STRING` is a String List where all the file formats are stored. the file formats always store a 4 length string._
+>_Where :_
+>* `OFFSETS_STRING` is a String List where all the file formats are stored. the file formats always store a 4 length string.
 >
 >And, to save the file:
 >
@@ -91,7 +94,8 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >for(int i = 0; i < OFFSETS_ADRESSES; i+=1)
 >    saveFile(OFFSETS_ADRESSES[i], OFFSETS_END_ADRESSES[i], OFFSETS_STRING[i]);
 >```
->_Where `saveFile` is a function that saves a file going from offset **A** to offset **B** of the dat file with the format name of **C**._
+>_Where :_
+>* `saveFile` is a function that saves a file going from offset **A** to offset **B** of the dat file with the format name of **C**.
 
 
 
