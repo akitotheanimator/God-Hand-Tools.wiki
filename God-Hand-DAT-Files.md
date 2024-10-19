@@ -42,7 +42,7 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >The adresses from all of the files in the container is gathered like this:
 >
 >```
->SO = 4
+>SO = 4 + FO
 >EO = (FL * 4) + SO
 >```
 >
@@ -98,6 +98,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >|     0         |
 >| ------------- |
 >|     NULL        |
->| SDFL(UInt32)  | 
+>| FRO(UInt32)  | 
 
-to 
+Where:
+FRO = The adress that the dat offsets starts.
+
+after determining the FRO, the rest of the process is the same of DAT Type 0. But with the 
