@@ -124,9 +124,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >
 >
 >|     0        |     4        |     8        |     12        |
->| -------------|
->|     NULL     |
->| FRO(UInt32)  |
+>| -------------| -------------| -------------| -------------|
+>|     NULL     |     NULL     |     NULL     |     NULL     |
+>|     NULL     |     NULL     |     NULL     |     NULL     |
 >
 >Where:
 >* `FRO` is the adress that the dat offsets starts.
