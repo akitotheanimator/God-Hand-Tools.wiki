@@ -11,7 +11,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >|`FL` **(UInt32)**|
 >
 
-<p>Hi here is some text <span>this is red</span>.</p>
+<p style="font-color:aquamarine">Hi here is some text <span>this is red</span>.</p>
 
 
 >_Where `FL` is how much files the .DAT contains._
