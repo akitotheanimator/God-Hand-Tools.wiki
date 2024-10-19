@@ -86,7 +86,7 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >```
 >
 >_Where :_
->* `OFFSETS_STRING` is a String List where all the file formats are stored. the file formats always store a 4 length string.
+>* `OFFSETS_STRING` is a String List were all the file formats are stored. the file formats always store a 4 length string.
 >
 >And, to save the file:
 >
