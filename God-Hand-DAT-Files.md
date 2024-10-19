@@ -136,7 +136,16 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >* `FEPO` is the File Ending Position Offset, which is where the MOT datas ends to be given.
 >* `NS` is the Offsets that *are not set to a specific value*, sometimes it's value is blank, but sometimes it can point to a .SEQ.
 >
->After gathering these values, you will need to apply a series of rules to sucesfully gather all the offsets and file types.
+>The type 2 DAT doesn't give you the packed file types, so you will need to find them by your own.
+>Luckly, the only two _"important"_ files in type 2 is the MOT's and the SEQ's.
+>* 16 to MSO = SEQ Files.
+>* MSO to SSSO = MOT Files.
+>* SSEO to FSPO = MOT Files.
+>* FEPO to FILE_SIE = other/misc/unrecognized.
+>
+>After gathering these values, you will need to apply a series of rules to sucesfully gather all the offsets.
+>
+>
 >To gather the .SEQ files, iterate from offset 16 until offset `MSO`, adding 4 to each iteration.
 >```
 >for(int i = 16; i < MSO; i+=4)
@@ -145,3 +154,4 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >```
 >if(ReadUInt32(i) > 0 && ReadUInt32(i) != `FEPO`)
 >```
+that's how you gather the offsets of the SEQ files.
