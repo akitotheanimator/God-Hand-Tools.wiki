@@ -95,9 +95,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >DATs type 1 are just like DATs type 0, but with some changes.
 >
 >
->|     0         |      4        |
->| ------------- | ------------- |
->|     N         | IDV1(UInt32)  |
+>|     0         |
+>| ------------- |
+>|     NULL        |
 >| SDFL(UInt32)  | 
 
 to 
