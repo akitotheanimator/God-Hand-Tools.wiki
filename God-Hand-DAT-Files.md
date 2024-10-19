@@ -1,6 +1,9 @@
 God hand has DAT files. Which each one store files inside, like a ZIP file.
 However, God hand doesn't stablish a format for it. the DAT files may vary a lot depending on the DAT version.
 
+
+
+
 ># DAT Type 0
 >The most common type for a DAT. It is encountered on Game Model dats. Personally, i like to call it GPFs.
 >|     0x00      |
@@ -8,10 +11,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >|`FL` **(UInt32)**|
 >
 
-```diff
-this text is highlighted in green
-this text is highlighted in red
-```
+<p>Hi here is some text <span>this is red</span>.</p>
 
 
 >_Where `FL` is how much files the .DAT contains._
