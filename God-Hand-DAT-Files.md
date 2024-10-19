@@ -1,5 +1,5 @@
 God hand has DAT files. Which each one store files inside, like a ZIP file.
-However, God hand doesn't stablish a format for it. the DAT files may vary a lot depending on the DAT version.
+However, God hand doesn't stablish a format for it. the DAT files may vary a lot depending on the DAT type.
 
 
 ># Determining the DAT type
