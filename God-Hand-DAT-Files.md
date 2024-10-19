@@ -7,12 +7,12 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >| ------------- |
 >|`FL` **(UInt32)**|
 >
->_Where `FL`[^1] is how much files the .DAT contains._
+>_Where `FL` is how much files the .DAT contains._
 >The adresses from all of the files in the container is gathered like this:
 >
 >```
 >SO = 4
->EO = (FL * 4) + SO
+>EO = (FL[^1] * 4) + SO
 >```
 >
 >_Where `SO` is the Starting Offset, and `EO` is the Ending Offset._
