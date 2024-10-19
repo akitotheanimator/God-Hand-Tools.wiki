@@ -51,6 +51,8 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >* `SO` is the Starting Offset
 >* `EO` is the Ending Offset.
 >* `FO` is the file start. in type 0, it is equals 0.
+>
+>
 >and while iterating though the offsets, it gathers the containing file offsets using the following formula:
 >
 >```
