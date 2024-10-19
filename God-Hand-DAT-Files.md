@@ -3,8 +3,18 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 
 
 ># Determining the DAT type
->there's several DAT types that GOD HAND utilizes. Some for models, some for maps.
+>There's several DAT types that GOD HAND utilizes. Some for models, some for maps.
+>Here's some of the differences.
 
+>#Type 0:
+*The first 4 bytes of the file measures how much files are packed.
+*Offset 4 return a adress that doesn't point to blank uint32 bytes.
+*The offsets list start from offset 4.
+
+>#Type 1:
+*Offset 4, 8 and 12 returns a adress that point to blank uint32 bytes.
+*The offsets list start from offset 16.
+*The packed files measure has to be calculated from the adress that offset 16 points to.
 
 
 Now that you know which type is the DAT you're using in, we can check how they're calculated.
