@@ -8,7 +8,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >|`FL` **(UInt32)**|
 >
 
-$${\color{red}Red}$$
+{\color{red}Red}
 
 
 >_Where `FL` is how much files the .DAT contains._
