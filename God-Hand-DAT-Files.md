@@ -156,10 +156,6 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >```
 >that's how you gather the offsets of the SEQ files.
 >
-
-
-
-
 >To gather the .MOT files offsets, you will need to make two iterations.
 >Firstly, iterate from offset `MSO` until offset `SSSO`, adding 4 to each iteration.
 >```
@@ -184,3 +180,4 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >then the sort should be like this:
 >* 29
 >* 46.
+>and after gathering and sorting all the adresses correctly, just save them.
