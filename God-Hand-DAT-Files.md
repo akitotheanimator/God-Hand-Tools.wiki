@@ -116,3 +116,19 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >* `FRO` is the adress that the dat offsets starts.
 >
 >After determining the `FRO` value, the rest of the process is the same of DAT Type 0. But with the `FO` of *type 0 DAT* being the value of `FRO`.
+
+
+># DAT Type 2
+>The dat type 1 is used to store animation events, like cutscenes.
+>Wildly different from both type 0 and type 1.
+>
+>
+>|     0        |     4        |     8        |     12        |
+>| -------------|
+>|     NULL     |
+>| FRO(UInt32)  |
+>
+>Where:
+>* `FRO` is the adress that the dat offsets starts.
+>
+>After determining the `FRO` value, the rest of the process is the same of DAT Type 0. But with the `FO` of *type 0 DAT* being the value of `FRO`.
