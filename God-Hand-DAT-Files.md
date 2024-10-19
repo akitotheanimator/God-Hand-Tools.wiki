@@ -179,5 +179,5 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >* and offset[1] = 29
 >then the sort should be like this:
 >* 29
->* 46.
->and after gathering and sorting all the adresses correctly, just save the files.
+>* 46
+>and after gathering and sorting all the adresses correctly, you can save the files by following type 0 file saving demontrastion.
