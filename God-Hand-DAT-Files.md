@@ -8,7 +8,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >|`FL` **(UInt32)**|
 >
 
-<code style="color : aquamarine">text</code>
+<code style="color : aqua">text</code>
 
 
 >_Where `FL` is how much files the .DAT contains._
