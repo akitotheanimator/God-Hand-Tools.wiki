@@ -176,12 +176,14 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 
 
 
-
->And, to save the file:
+># Saving the files
+>To save the files, you do this operation:
 >
 >```
 >for(int i = 0; i < OFFSETS_ADRESSES; i+=1)
->    saveFile(OFFSETS_ADRESSES[i], OFFSETS_END_ADRESSES[i], OFFSETS_STRING[i]);
+>    saveFile(OFFSETS_ADRESSES[i], OFFSETS_ADRESSES[i + 1], OFFSETS_STRING[i]);
 >```
 >_Where :_
->* `saveFile` is a function that saves a file going from offset **A** to offset **B** of the dat file with the format name of **C**.
+>* `OFFSETS_ADRESSES` is a array containing all of the adresses you just gathered.
+>* `OFFSETS_STRING` is a array containing all of the file formats as string you just gathered.
+>* `saveFile` is a function that saves all the bytes of the .dat in a file, reading bytes from adress **A** to adress **B** with the format name of **C**.
