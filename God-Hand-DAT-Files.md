@@ -5,14 +5,14 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >The most common type for a DAT. It is encountered on Game Model dats. Personally, i like to call it GPFs.
 >|     0x00      |
 >| ------------- |
->|`FL` **(UInt32)**|
+>|`FL`[^1] **(UInt32)**|
 >
->_Where `FL` is how much files the .DAT contains._
+>_Where `FL`[^1] is how much files the .DAT contains._
 >The adresses from all of the files in the container is gathered like this:
 >
 >```
 >SO = 4
->EO = (FL * 4) + SO
+>EO = (FL[^1] * 4) + SO
 >```
 >
 >_Where `SO` is the Starting Offset, and `EO` is the Ending Offset._
