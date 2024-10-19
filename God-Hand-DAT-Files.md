@@ -129,6 +129,11 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >| FSPO(UInt32) |     NS       |     NS       | FEPO(UInt32) |
 >
 >Where:
->* `FRO` is the adress that the dat offsets starts.
+>* `MSO` is the MOT Start Offset, the offet where the mot adresses are given.
+>* `SSSO` is the String Section Start Offset, which is the offset that the utilized .dats names list starts.
+>* `SSEO` is the String Section End Offset, which is when the string section stops.
+>* `FSPO` is the File Start Position Offset, which is where the MOT datas starts to be given.
+>* `FEPO` is the File Ending Position Offset, which is where the MOT datas ends to be given.
+>* `NS` is the Offsets that *are not set to a specific value*
 >
 >After determining the `FRO` value, the rest of the process is the same of DAT Type 0. But with the `FO` of *type 0 DAT* being the value of `FRO`.
