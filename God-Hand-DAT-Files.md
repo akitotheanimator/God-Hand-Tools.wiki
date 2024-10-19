@@ -7,6 +7,10 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >| ------------- |
 >|`FL` **(UInt32)**|
 >
+
+<code style="color : name_color">text</code>
+
+
 >_Where `FL` is how much files the .DAT contains._
 >The adresses from all of the files in the container is gathered like this:
 >
