@@ -16,7 +16,7 @@ However, God hand doesn't stablish a format for it. the DAT files may vary a lot
 >* The offsets list start from offset 16.
 >* The packed files measure has to be calculated from the adress that offset 16 points to.
 >
->## Type 2 (PEF)
+>### Type 2 (PEF)
 >* Offset 4, 8 and 12 returns a adress that point to blank uint32 bytes.
 >* The offsets list start from offset 16.
 >* The packed files measure has to be calculated from the adress that offset 16 points to.
