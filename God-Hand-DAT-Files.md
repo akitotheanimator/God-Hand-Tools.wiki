@@ -38,7 +38,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >| ------------- |
 >|`FL` **(UInt32)**|
 >
->Where `FL` is how much files the .DAT contains._
+>_Where :_
+* `FL` is how much files the .DAT contains._
+* `FO` is the file start. in type 0, it is equals 0.
 >The adresses from all of the files in the container is gathered like this:
 >
 >```
@@ -46,7 +48,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >EO = (FL * 4) + SO
 >```
 >
->_Where `SO` is the Starting Offset, and `EO` is the Ending Offset._
+>_Where :_
+* `SO` is the Starting Offset
+* `EO` is the Ending Offset._
 >and while iterating though the offsets, it gathers the containing file offsets using the following formula:
 >
 >```
@@ -54,7 +58,9 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >    OFFSETS_ADRESSES.add(ReadUInt32(i))
 >```
 >
->_Where `OFFSETS_ADRESSES` is a UInt List where all the offsets are stored, and `i` is the current file offset._
+>_Where_
+* `OFFSETS_ADRESSES` is a UInt List where all the offsets are stored
+* `i` is the current file offset._
 >`ReadUInt32` is a fictional function to return the UInt32 Value from the dat file at offset `i`.
 >
 >
