@@ -137,11 +137,11 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >* `NS` is the Offsets that *are not set to a specific value*, sometimes it's value is blank, but sometimes it can point to a .SEQ.
 >
 >After gathering these values, you will need to apply a series of rules to sucesfully gather all the offsets and file types.
->First, iterate through the offset 16, until the offset `MSO`, adding 4 to each iteration.
+>To gather the .SEQ files, iterate from offset 16 until offset `MSO`, adding 4 to each iteration.
 >```
 >for(int i = 16; i < MSO; i+=4)
 >```
->Now, read each `i` offset and check if the value is higher than 1.
+>Now, read each `i` offset and check if the value is higher than 1, and if the readen value of `i` is not equals `FEPO`
 >```
->if(ReadUInt32(i) > 0)
+>if(ReadUInt32(i) > 0 && ReadUInt32(i) != `FEPO`)
 >```
