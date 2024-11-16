@@ -117,12 +117,14 @@ Now that you know which type is the DAT you're using in, we can check how they'r
 >Wildly different from both type 0 and type 1.
 >
 >
->|     0        |     4        |     8        |     12       |
->| -------------| -------------| -------------| -------------|
->|     NULL     |  MSO(UInt32) | SSSO(UInt32) | SSEO(UInt32) |
->| FSPO(UInt32) |     NS       |     NS       | FEPO(UInt32) |
+>|     0 (Byte) |     1 (Byte) |  2 (Byte)    |  4 (Int32)   |  8  (Int32)  |  12  (Int32) |
+>| -------------| -------------| -------------| -------------| -------------| -------------|
+>|  NULL        |   FGMQ(Byte) |  GEQ(Byte)   |  MSO(UInt32) | SSSO(UInt32) | SSEO(UInt32) |
+>| FSPO(UInt32) |     NULL     |     NULL     |     NS       |     NS       | FEPO(UInt32) |
 >
 >Where:
+>* `GMQ` is the Fist Group MOT Quantity, the quantity of mots that is given before the elements field.
+>* `GEQ` is the Given Element Quantity, the quantity of Elements the file has.
 >* `MSO` is the MOT Start Offset, the offet where the mot adresses are given.
 >* `SSSO` is the String Section Start Offset, which is the offset that the utilized .dats names list starts.
 >* `SSEO` is the String Section End Offset, which is when the string section stops.
