@@ -47,27 +47,29 @@ _Where:_
 
 >* 0: Position x (Single pose)
 >* 1: Position y (Single pose)
->* 2: Position y (Single pose)
->* 3: Rotation y (Single pose)
+>* 2: Position Z (Single pose)
+>* 3: Rotation x (Single pose)
 >* 4: Rotation y (Single pose)
->* 5: Rotation y (Single pose)
+>* 5: Rotation z (Single pose)
 
 >* 16: Position x (Quantized Precision)
 >* 17: Position y (Quantized Precision)
->* 18: Position y (Quantized Precision)
->* 19: Rotation y (Quantized Precision)
+>* 18: Position z (Quantized Precision)
+>* 19: Rotation x (Quantized Precision)
 >* 20: Rotation y (Quantized Precision)
->* 21: Rotation y (Quantized Precision)
+>* 21: Rotation z (Quantized Precision)
 
 >* 80: Position x (Full Precision)
 >* 81: Position y (Full Precision)
->* 82: Position y (Full Precision)
->* 83: Rotation y (Full Precision)
+>* 82: Position z (Full Precision)
+>* 83: Rotation x (Full Precision)
 >* 84: Rotation y (Full Precision)
->* 85: Rotation y (Full Precision)
+>* 85: Rotation z (Full Precision)
+
+if the RS flag is 1, the bone that contains the RS flag will wait till it reach 2 more bone iterations. after it, the bone will be calculated using the root space.
 
 # Reading the data: Type diferences
-depending on the curve type, it changes the way the file tells the data.
+depending on the curve type, it changes the way the file tells the bone coordinate data.
 
 ### Single Pose
 for all single pose curves, the coordinate information is given right away in the **KA Field**.
@@ -75,3 +77,47 @@ for all single pose curves, the coordinate information is given right away in th
 >|   BI        |   CT          |  KC          |  RS  |  KA  |
 >| -------------| -------------| -------------| -------------| -------------|
 >|  -1          |     1 (It's a pose type.)          |       3 (Either the pose duration or the pose start)     |  0   |  0.140 (Position Y coordinate.)   |
+
+### Quantized Precision
+In this type, the keyframes uses a Quantization method to reduce massively the file size. It can result in animation innacuracies, but it's highly efficient for the ps2 memory.
+
+>|   BI        |   CT          |  KC          |  RS  |  KA  |
+>| -------------| -------------| -------------| -------------| -------------|
+>|  -1          |     16 (It's a quantized type.)          |       3     |  0   |  512(data adress)   |
+
+
+All the keyframe data lies on the KA adress.
+Now, for the calculation of the curves, the file introduces another header. The keyframe header. I promise it's the last header you need to hear of.
+
+It consists of 6 values:
+>|   0x00 (HPFloat) |   0x02 (HPFloat) |  0x04 (HPFloat)  |  0x06 (HPFloat)  |  0x08 (HPFloat)  |  0x10 (HPFloat)  |
+>| -------------| -------------| -------------| -------------| -------------| -------------|
+>|  P(HPFloat)        |   PD(HPFloat) |  M0(HPFloat)   |  DM0(HPFloat)   |  M1(HPFloat)   |  DM1(HPFloat)   |
+
+
+![hea](https://github.com/user-attachments/assets/1ee1636e-ba10-4b9c-98c6-108c792283f5)
+
+
+_Where:_
+* **P (Lowest Y Value)** is the lowest Y value that the curve had reached.
+* **PD (Y Value Delta)** is the highest Y value that the curve had reached.
+
+* **M0 (Lowest Outgoing Derivate Value)** is the lowest Outgoing Derivate value that the curve had reached.
+* **DM0 (Lowest Outgoing Derivate Delta)** is the highest Outgoing Derivate value that the curve had reached.
+
+* **M1 (Lowest Incoming Derivate Value)** is the lowest Incoming Derivate value that the curve had reached.
+* **DM1 (Lowest Incoming Derivate Delta)** is the highest Incoming Derivate value that the curve had reached.
+
+
+
+HPFloat is a special type of half float, it's essentially a IEEE float.
+However, God Hand HPFloats has a 1 bit sign, 6 bit exponent, 9 bit significand and a bias of 47, the bias makes all the difference on the output.
+the bias compensates the smaller numbers, concentrating most of the precision on the smaller values, which fits for the purpose that the type is used for (Animations that the character doesn't dislocate too far away from the global pivot). But because of that, computed bigger values lose a lot of precision ingame.
+
+The keyframes are computed as hermite interpolations.
+on Mot files, the curves are splitten in some smaller key datas. (P,Pd,M0,dM0,M1,dM1).
+they serve as a guide to resemble the keyframe curve.
+
+
+
+
