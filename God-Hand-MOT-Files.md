@@ -3,6 +3,8 @@ God hand has MOT files. Which each one store informations of curves, used for sk
 # *This wiki is NOT programmer friendly.*
 *This wiki assumes you're a experienced programmer and that you know what you're doing.*
 
+
+# Header
 First of, let's start from the MOT file header.
 
 >|   0x00 (UInt32) |   0x04 (UInt16) |  0x06 (Byte)  |  0x07 (Byte)  |
@@ -18,6 +20,7 @@ _Where:_
 * **PC (Property Count)** is the number that determines how many keyed properties the animation contains.
 * **LF (Loop Flag)** is the flag that determines if the animation loops or not.
 
+# Curve Headers
 After that, the file informs the curve headers on the Property Block.
 Each curve is a "Property" in the nature of the file. So you can determine the adress that the Property Block ends.
 
