@@ -36,8 +36,9 @@ Each property has 12 Bytes. each byte informs as follows:
 _Where:_
 * **BI (Bone Index)** is the bone that the curve animates. The Bone index contemplate the order that the bones on the model file were added, -1 meaning the curve animates the root bone.
 * **CT (Curve Type)** is the number that determines the type of transform that the curve represents.
+* **KC (Keyframe Count)** is the number that determines how much keyframes the curve has.
 * **RS (Root Space)** is a flag that determines if the bone will be animated using the root space instead of the parent bone space.
-* **KA (Keyframes Adress)** tells the adress (relative to the file start) that the keyframe data will be given.
+* **KA (Keyframes Adress)** tells the adress (relative to the file start adress) that the keyframe data will be given.
 
 **Some curve types i have discovered:**
 
@@ -61,3 +62,11 @@ _Where:_
 >* 83: Rotation y (Full Precision)
 >* 84: Rotation y (Full Precision)
 >* 85: Rotation y (Full Precision)
+
+depending on the curve type, it changes the way the file tells the data.
+
+I.E: for all single pose curves, the information is given right away in the **KA Field**.
+
+>|   BI        |   CT          |  KC          |  RS  |  KA  |
+>| -------------| -------------| -------------| -------------| -------------|
+>|  -1          |     1 (It's a pose type.)          |       3 (Either the pose duration or the pose start)     |  0   |  0.140 (Position Y coordinate.)   |
