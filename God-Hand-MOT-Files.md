@@ -38,3 +38,26 @@ _Where:_
 * **CT (Curve Type)** is the number that determines the type of transform that the curve represents.
 * **RS (Root Space)** is a flag that determines if the bone will be animated using the root space instead of the parent bone space.
 * **KA (Keyframes Adress)** tells the adress (relative to the file start) that the keyframe data will be given.
+
+**Some curve types i have discovered:**
+
+>* 0: Position x (Single pose)
+>* 1: Position y (Single pose)
+>* 2: Position y (Single pose)
+>* 3: Rotation y (Single pose)
+>* 4: Rotation y (Single pose)
+>* 5: Rotation y (Single pose)
+
+>* 16: Position x (Quantized Precision)
+>* 17: Position y (Quantized Precision)
+>* 18: Position y (Quantized Precision)
+>* 19: Rotation y (Quantized Precision)
+>* 20: Rotation y (Quantized Precision)
+>* 21: Rotation y (Quantized Precision)
+
+>* 80: Position x (Full Precision)
+>* 81: Position y (Full Precision)
+>* 82: Position y (Full Precision)
+>* 83: Rotation y (Full Precision)
+>* 84: Rotation y (Full Precision)
+>* 85: Rotation y (Full Precision)
