@@ -124,7 +124,7 @@ Now, finally the keyframes. After the 12 bytes header, the file gives the keyfra
 
 >|   0x00 (Byte) |   0x01 (Byte) |  0x02 (Byte)  |  0x03 (Byte)  |
 >| -------------| -------------| -------------| -------------|
->|  T(HPFloat)        |   QV(HPFloat) |  QM0(HPFloat)   |  QM1(HPFloat)   |
+>|  T(Byte)        |   QV(Byte) |  QM0(Byte)   |  QM1(Byte)   |
 
 
 ![hea](https://github.com/user-attachments/assets/192d6d34-2a24-42bb-8640-0ddc85e5b3b6)
