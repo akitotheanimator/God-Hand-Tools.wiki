@@ -191,4 +191,4 @@ similar as the Quantized Type, you determine the curves from the adress.
 >| -------------| -------------| -------------| -------------| -------------|
 >|  -1          |     1 (It's a full precision type.)          |       3     |  0   |  512   |
 
-However, on this type, the keyframe header is not used. it just tells the value of **P,M0,M1** right away.
+However, on this type, the keyframe header is not used. it just tells the value of **(Absolute)T, P, M0, M1** right away.
