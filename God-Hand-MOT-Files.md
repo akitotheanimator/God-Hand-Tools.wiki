@@ -114,10 +114,37 @@ HPFloat is a special type of half float, it's essentially a IEEE float.
 However, God Hand HPFloats has a 1 bit sign, 6 bit exponent, 9 bit significand and a bias of 47, the bias makes all the difference on the output.
 the bias compensates the smaller numbers, concentrating most of the precision on the smaller values, which fits for the purpose that the type is used for (Animations that the character doesn't dislocate too far away from the global pivot). But because of that, computed bigger values lose a lot of precision ingame.
 
+
 The keyframes are computed as hermite interpolations.
 on Mot files, the curves are splitten in some smaller key datas. (P,Pd,M0,dM0,M1,dM1).
 they serve as a guide to resemble the keyframe curve.
 
 
+Now, finally the keyframes. After the 12 bytes header, the file gives the keyframe data of the curve.
+
+>|   0x00 (Byte) |   0x01 (Byte) |  0x02 (Byte)  |  0x03 (Byte)  |
+>| -------------| -------------| -------------| -------------|
+>|  T(HPFloat)        |   QV(HPFloat) |  QM0(HPFloat)   |  QM1(HPFloat)   |
 
 
+![hea](https://github.com/user-attachments/assets/192d6d34-2a24-42bb-8640-0ddc85e5b3b6)
+
+
+_Where:_
+* **T (Time)** is the relative time of the current keyframe since the last keyframe time.
+* **QV (Quantized Value)** is the Quantized value of P.
+* **QM0 (Quantized Outgoing derivate)** is the Quantized value of M0.
+* **QM1 (Quantized Incoming derivate)** is the Quantized value of M1.
+
+to asemble the full curve, the concept of it is pretty simple.
+first, you convert the relative time of the keyframes to absolute, by iterating each keyframe value, and adding the value to each keyframe time.
+
+For each keyframe, it has a "QV" value.
+Since it's a byte, it can range from 0 to 255.
+The idea is that when QV is 0, the value is equals the lowest computed value of the curve, and when it is 255, it is the highest one.
+
+i.e: if P = -130, and PD is 130, then
+
+when QV = 0, the returning value is -130.
+when QV is 255, the returning value is 130.
+when QV is 80, the returning value is approx. −48.43
