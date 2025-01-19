@@ -183,3 +183,12 @@ finish(P1).
 
 
 and that's how the curves are handled on the quantized type.
+### Full Precision
+In this type, the keyframes tells the whole values of the curves, with full precision. This type of curves usually take a lot more storage, but it's precision on any value is perfect.
+
+similar as the Quantized Type, you determine the curves from the adress.
+>|   BI        |   CT          |  KC          |  RS  |  KA  |
+>| -------------| -------------| -------------| -------------| -------------|
+>|  -1          |     1 (It's a full precision type.)          |       3     |  0   |  512   |
+
+However, on this type, the keyframe header is not used. it just tells the value of **P,M0,M1** right away.
