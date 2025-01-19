@@ -162,9 +162,23 @@ values between key frame i to i+1, at frame (frame):
 
 
 >float p0 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i].QV
+>
 >float m0 = keyframeHeader.M1 + keyframeHeader.DM1 * keyFrame[i].QM1
->float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
->float m1 = keyframeHeader.M0 + keyframeHeader.DM0 * keyFrame[i+1].QM0
 
+notice how we will be defining the value of p1 and m1 from the next keyframe. That's because M0 is a arrow that will be telling how the curve will be
+bending from the start(P0), since this interpolation will interpolate the value from P0 to P1, M1 will be telling how the curve will bend from the
+finish(P1).
+
+![hermite-curve-l](https://github.com/user-attachments/assets/1f5968f6-db99-438f-9720-5e6b130d0839)
+
+
+>float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
+>
+>float m1 = keyframeHeader.M0 + keyframeHeader.DM0 * keyFrame[i+1].QM0
+>
 >float t = (float)(frame - keyFrame[i].T)/(keyFrame[i+1].T - keyFrame[i].T)
+>
 >float val = (2*t^3 - 3*t^2 + 1)*p0 + (t^3 - 2*t^2 + t)*m0 + (-2*t^3 + 3*t^2)*p1 + (t^3 - t^2)*m1;
+
+
+and that's how the curves are handled on the quantized type.
