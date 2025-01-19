@@ -108,7 +108,7 @@ _Where:_
 * **M1 (Lowest Incoming Derivate Value)** is the lowest Incoming Derivate value that the curve had reached.
 * **DM1 (Lowest Incoming Derivate Delta)** is the highest Incoming Derivate value that the curve had reached.
 
-
+The delta values plays crucial role. The deltas are the product of (highest value - lowest value) / 255.
 
 HPFloat is a special type of half float, it's essentially a IEEE float.
 However, God Hand HPFloats has a 1 bit sign, 6 bit exponent, 9 bit significand and a bias of 47, the bias makes all the difference on the output.
@@ -148,3 +148,23 @@ i.e: if P = -130, and PD is 130, then
 when QV = 0, the returning value is -130.
 when QV is 255, the returning value is 130.
 when QV is 80, the returning value is approx. −48.43
+
+
+With that clarified, That's how the full value is computed:
+P = PD * QV
+you can compute the other variables (M0, M1) using the same formula.
+
+
+after that, the game computes the hermites curves in game using a interpolation method. We will be using the cubic interpolation formula.
+
+
+values between key frame i to i+1, at frame (frame):
+
+
+float p0 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i].QV
+float m0 = keyframeHeader.M1 + keyframeHeader.DM1 * keyFrame[i].QM1
+float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
+float m1 = keyframeHeader.M0 + keyframeHeader.DM0 * keyFrame[i+1].QM0
+
+float t = (float)(frame - keyFrame[i].T)/(keyFrame[i+1].T - keyFrame[i].T)
+float val = (2*t^3 - 3*t^2 + 1)*p0 + (t^3 - 2*t^2 + t)*m0 + (-2*t^3 + 3*t^2)*p1 + (t^3 - t^2)*m1;
