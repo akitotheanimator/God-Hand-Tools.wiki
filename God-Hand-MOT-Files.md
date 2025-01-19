@@ -69,7 +69,7 @@ _Where:_
 # Reading the data: Type diferences
 depending on the curve type, it changes the way the file tells the data.
 
-# Single Pose
+### Single Pose
 for all single pose curves, the coordinate information is given right away in the **KA Field**.
 
 >|   BI        |   CT          |  KC          |  RS  |  KA  |
