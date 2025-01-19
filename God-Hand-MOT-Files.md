@@ -151,7 +151,7 @@ when QV is 80, the returning value is approx. −48.43
 
 
 With that clarified, That's how the full value is computed:
-P = PD * QV
+>P0 = P + PD * QV
 you can compute the other variables (M0, M1) using the same formula.
 
 
@@ -161,10 +161,10 @@ after that, the game computes the hermites curves in game using a interpolation 
 values between key frame i to i+1, at frame (frame):
 
 
-float p0 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i].QV
-float m0 = keyframeHeader.M1 + keyframeHeader.DM1 * keyFrame[i].QM1
-float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
-float m1 = keyframeHeader.M0 + keyframeHeader.DM0 * keyFrame[i+1].QM0
+>float p0 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i].QV
+>float m0 = keyframeHeader.M1 + keyframeHeader.DM1 * keyFrame[i].QM1
+>float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
+>float m1 = keyframeHeader.M0 + keyframeHeader.DM0 * keyFrame[i+1].QM0
 
-float t = (float)(frame - keyFrame[i].T)/(keyFrame[i+1].T - keyFrame[i].T)
-float val = (2*t^3 - 3*t^2 + 1)*p0 + (t^3 - 2*t^2 + t)*m0 + (-2*t^3 + 3*t^2)*p1 + (t^3 - t^2)*m1;
+>float t = (float)(frame - keyFrame[i].T)/(keyFrame[i+1].T - keyFrame[i].T)
+>float val = (2*t^3 - 3*t^2 + 1)*p0 + (t^3 - 2*t^2 + t)*m0 + (-2*t^3 + 3*t^2)*p1 + (t^3 - t^2)*m1;
