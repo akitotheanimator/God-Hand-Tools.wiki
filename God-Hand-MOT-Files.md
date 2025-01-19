@@ -189,6 +189,15 @@ In this type, the keyframes tells the whole values of the curves, with full prec
 similar as the Quantized Type, you determine the curves from the adress.
 >|   BI        |   CT          |  KC          |  RS  |  KA  |
 >| -------------| -------------| -------------| -------------| -------------|
->|  -1          |     1 (It's a full precision type.)          |       3     |  0   |  512   |
+>|  -1          |     80 (It's a full precision type.)          |       3     |  0   |  512   |
 
 However, on this type, the keyframe header is not used. it just tells the value of **(Absolute)T, P, M0, M1** right away.
+
+>|   0x00 (UInt16) |   0x04 (Float) |  0x08 (Float)  |  0xC (Float)  |
+>| -------------| -------------| -------------| -------------|
+>|  T(UInt16)        |   V(Float) |  M0(Float)   |  M1(Float)   |
+
+That means no further steps are required.
+These values already can be used to a cubic interpolation.
+
+as far as i know, this is the most straightforward type of curbe. There are more types that i didn't researched further, like the ones from 64>.
