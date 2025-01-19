@@ -101,10 +101,8 @@ It consists of 6 values:
 _Where:_
 * **P (Lowest Y Value)** is the lowest Y value that the curve had reached.
 * **PD (Y Value Delta)** is the highest Y value that the curve had reached.
-
 * **M0 (Lowest Outgoing Derivate Value)** is the lowest Outgoing Derivate value that the curve had reached.
 * **DM0 (Lowest Outgoing Derivate Delta)** is the highest Outgoing Derivate value that the curve had reached.
-
 * **M1 (Lowest Incoming Derivate Value)** is the lowest Incoming Derivate value that the curve had reached.
 * **DM1 (Lowest Incoming Derivate Delta)** is the highest Incoming Derivate value that the curve had reached.
 
