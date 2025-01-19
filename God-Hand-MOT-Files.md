@@ -143,15 +143,18 @@ For each keyframe, it has a "QV" value.
 Since it's a byte, it can range from 0 to 255.
 The idea is that when QV is 0, the value is equals the lowest computed value of the curve, and when it is 255, it is the highest one.
 
-i.e: if P = -130, and PD is 130, then
+i.e: if P = -130, and PD is 130, then:
 
-when QV = 0, the returning value is -130.
-when QV is 255, the returning value is 130.
-when QV is 80, the returning value is approx. −48.43
+
+* when QV = 0, the returning value is -130.
+* when QV is 255, the returning value is 130.
+* when QV is 80, the returning value is approx. −48.43.
+
 
 
 With that clarified, That's how the full value is computed:
->P0 = P + PD * QV
+> **P0 = P + PD * QV**
+
 you can compute the other variables (M0, M1) using the same formula.
 
 
@@ -161,9 +164,8 @@ after that, the game computes the hermites curves in game using a interpolation 
 values between key frame i to i+1, at frame (frame):
 
 
->float p0 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i].QV
->
->float m0 = keyframeHeader.M1 + keyframeHeader.DM1 * keyFrame[i].QM1
+>* float p0 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i].QV
+>* float m0 = keyframeHeader.M1 + keyframeHeader.DM1 * keyFrame[i].QM1
 
 notice how we will be defining the value of p1 and m1 from the next keyframe. That's because M0 is a arrow that will be telling how the curve will be
 bending from the start(P0), since this interpolation will interpolate the value from P0 to P1, M1 will be telling how the curve will bend from the
@@ -173,13 +175,10 @@ finish(P1).
 
 
 
->float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
->
->float m1 = keyframeHeader.M0 + keyframeHeader.DM0 * keyFrame[i+1].QM0
->
->float t = (float)(frame - keyFrame[i].T)/(keyFrame[i+1].T - keyFrame[i].T)
->
->float val = (2*t^3 - 3*t^2 + 1)*p0 + (t^3 - 2*t^2 + t)*m0 + (-2*t^3 + 3*t^2)*p1 + (t^3 - t^2)*m1;
+>* float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
+>* float m1 = keyframeHeader.M0 + keyframeHeader.DM0 * keyFrame[i+1].QM0
+>* float t = (float)(frame - keyFrame[i].T)/(keyFrame[i+1].T - keyFrame[i].T)
+>* float val = (2*t^3 - 3*t^2 + 1)*p0 + (t^3 - 2*t^2 + t)*m0 + (-2*t^3 + 3*t^2)*p1 + (t^3 - t^2)*m1;
 
 
 and that's how the curves are handled on the quantized type.
