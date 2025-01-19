@@ -66,9 +66,11 @@ _Where:_
 >* 84: Rotation y (Full Precision)
 >* 85: Rotation y (Full Precision)
 
+# Reading the data: Type diferences
 depending on the curve type, it changes the way the file tells the data.
 
-I.E: for all single pose curves, the information is given right away in the **KA Field**.
+# Single Pose
+for all single pose curves, the coordinate information is given right away in the **KA Field**.
 
 >|   BI        |   CT          |  KC          |  RS  |  KA  |
 >| -------------| -------------| -------------| -------------| -------------|
