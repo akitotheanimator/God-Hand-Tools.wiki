@@ -169,7 +169,8 @@ notice how we will be defining the value of p1 and m1 from the next keyframe. Th
 bending from the start(P0), since this interpolation will interpolate the value from P0 to P1, M1 will be telling how the curve will bend from the
 finish(P1).
 
-![hermite-curve-l](https://github.com/user-attachments/assets/1f5968f6-db99-438f-9720-5e6b130d0839)
+![hermite-curve-l](https://github.com/user-attachments/assets/5da06cec-9ed6-4f90-9d49-d4e0bb4d97a6)
+
 
 
 >float p1 = keyframeHeader.P + keyframeHeader.PD * keyFrame[i+1].QV
