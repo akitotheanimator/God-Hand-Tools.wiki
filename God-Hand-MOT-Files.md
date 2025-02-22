@@ -200,7 +200,7 @@ for the curve header, it takes up 24 bytes.
 and for the keyframes, it takes 8 bytes.
 in this type, T is absolute to the keyframe time.
 
->|   0x00 (UInt16) |   0x02 (Float) |  0x04 (Float)  |  0x6 (Float)  |
+>|   0x00 (UInt16) |   0x02 (UInt16) |  0x04 (UInt16)  |  0x6 (UInt16)  |
 >| -------------| -------------| -------------| -------------|
 >|  T(UInt16)        |   QV(UInt16) |  QM0(UInt16)   |  QM1(UInt16)   |
 
