@@ -188,7 +188,7 @@ finish(P1).
 
 and that's how the curves are handled on the quantized type.
 ### Semi Precision
-This type works just like the quantized one. it's the most precise quantized keyframes. Because of that, the readen values changes.
+This type works just like the quantized one. it's the most precise quantized curve. Because of that, the readen values changes.
 
 Since the quantization precision is almost perfect, the values readen are doubled up.
 for the curve header, it takes up 24 bytes.
