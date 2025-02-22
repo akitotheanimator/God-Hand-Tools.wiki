@@ -193,7 +193,7 @@ This type works just like the quantized one. it's the most precise quantized key
 Since the quantization precision is almost perfect, the values readen are doubled up.
 for the curve header, it takes up 24 bytes.
 
->|   0x00 (HPFloat) |   0x02 (HPFloat) |  0x04 (HPFloat)  |  0x06 (HPFloat)  |  0x08 (HPFloat)  |  0x10 (HPFloat)  |
+>|   0x00 (HPFloat) |   0x02 (HPFloat) |  0x04 (HPFloat)  |  0x06 (HPFloat)  |  0x08 (HPFloat)  |  0x0A (HPFloat)  |
 >| -------------| -------------| -------------| -------------| -------------| -------------|
 >|  P(Float)        |   PD(Float) |  M0(Float)   |  DM0(Float)   |  M1(Float)   |  DM1(Float)   |
 
