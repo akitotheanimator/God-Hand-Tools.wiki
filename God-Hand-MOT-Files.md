@@ -190,11 +190,6 @@ and that's how the curves are handled on the quantized type.
 ### Semi Precision
 This type works just like the quantized one. it's the most precise quantized keyframes. Because of that, the readen values changes.
 
-similar as the Quantized Type, you determine the curves from the adress.
->|   BI        |   CT          |  KC          |  RS  |  KA  |
->| -------------| -------------| -------------| -------------| -------------|
->|  -1          |     50 (It's a semi precision type.)          |       3     |  0   |  512   |
-
 Since the quantization precision is almost perfect, the values readen are doubled up.
 for the curve header, it takes up 24 bytes.
 
