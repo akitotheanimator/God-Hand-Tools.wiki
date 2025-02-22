@@ -59,6 +59,13 @@ _Where:_
 >* 20: Rotation y (Quantized Precision)
 >* 21: Rotation z (Quantized Precision)
 
+>* 50: Position x (Semi Precision)
+>* 51: Position y (Semi Precision)
+>* 52: Position z (Semi Precision)
+>* 53: Rotation x (Semi Precision)
+>* 54: Rotation y (Semi Precision)
+>* 55: Rotation z (Semi Precision)
+
 >* 80: Position x (Full Precision)
 >* 81: Position y (Full Precision)
 >* 82: Position z (Full Precision)
@@ -180,6 +187,29 @@ finish(P1).
 
 
 and that's how the curves are handled on the quantized type.
+### Semi Precision
+This type works just like the quantized one. it's the most precise quantized keyframes. Because of that, the readen values changes.
+
+similar as the Quantized Type, you determine the curves from the adress.
+>|   BI        |   CT          |  KC          |  RS  |  KA  |
+>| -------------| -------------| -------------| -------------| -------------|
+>|  -1          |     50 (It's a semi precision type.)          |       3     |  0   |  512   |
+
+Since the quantization precision is almost perfect, the values readen are doubled up.
+for the curve header, it takes up 24 bytes.
+
+>|   0x00 (HPFloat) |   0x02 (HPFloat) |  0x04 (HPFloat)  |  0x06 (HPFloat)  |  0x08 (HPFloat)  |  0x10 (HPFloat)  |
+>| -------------| -------------| -------------| -------------| -------------| -------------|
+>|  P(Float)        |   PD(Float) |  M0(Float)   |  DM0(Float)   |  M1(Float)   |  DM1(Float)   |
+
+and for the keyframes, it takes 8 bytes.
+in this type, T is absolute to the keyframe time.
+
+>|   0x00 (UInt16) |   0x02 (Float) |  0x04 (Float)  |  0x6 (Float)  |
+>| -------------| -------------| -------------| -------------|
+>|  T(UInt16)        |   QV(UInt16) |  QM0(UInt16)   |  QM1(UInt16)   |
+
+The calculation is the same as the quantized type. The logic too.
 ### Full Precision
 In this type, the keyframes tells the whole values of the curves, with full precision. This type of curves usually take a lot more storage, but it's precision on any value is perfect.
 
@@ -197,4 +227,4 @@ However, on this type, the keyframe header is not used. it just tells the value 
 That means no further steps are required.
 These values already can be used to a cubic interpolation.
 
-as far as i know, this is the most straightforward type of curbe. There are more types that i didn't researched further, like the ones from 64>.
+as far as i know, this is the most straightforward type of curbe. There are more types that i didn't researched further, like the ones from 64.
