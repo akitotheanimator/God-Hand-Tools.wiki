@@ -51,6 +51,9 @@ _Where:_
 >* 3: Rotation x (Single pose)
 >* 4: Rotation y (Single pose)
 >* 5: Rotation z (Single pose)
+>* 6: Scale x (Single pose)
+>* 7: Scale y (Single pose)
+>* 8: Scale z (Single pose)
 
 >* 16: Position x (Quantized Precision)
 >* 17: Position y (Quantized Precision)
@@ -58,6 +61,9 @@ _Where:_
 >* 19: Rotation x (Quantized Precision)
 >* 20: Rotation y (Quantized Precision)
 >* 21: Rotation z (Quantized Precision)
+>* 22: Scale x (Quantized Precision)
+>* 23: Scale y (Quantized Precision)
+>* 24: Scale z (Quantized Precision)
 
 >* 50: Position x (Semi Precision)
 >* 51: Position y (Semi Precision)
@@ -65,6 +71,9 @@ _Where:_
 >* 53: Rotation x (Semi Precision)
 >* 54: Rotation y (Semi Precision)
 >* 55: Rotation z (Semi Precision)
+>* 56: Scale x (Semi Precision)
+>* 57: Scale y (Semi Precision)
+>* 58: Scale z (Semi Precision)
 
 >* 80: Position x (Full Precision)
 >* 81: Position y (Full Precision)
@@ -72,6 +81,9 @@ _Where:_
 >* 83: Rotation x (Full Precision)
 >* 84: Rotation y (Full Precision)
 >* 85: Rotation z (Full Precision)
+>* 86: Scale x (Full Precision)
+>* 87: Scale y (Full Precision)
+>* 88: Scale z (Full Precision)
 
 if the RS flag is 1, the bone that contains the RS flag will wait till it reach 2 more bone iterations. after it, the bone will be calculated using the root space.
 
