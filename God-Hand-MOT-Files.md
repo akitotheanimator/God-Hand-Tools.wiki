@@ -109,7 +109,7 @@ All the keyframe data lies on the KA adress.
 Now, for the calculation of the curves, the file introduces another header. The keyframe header. I promise it's the last header you need to hear of.
 
 It consists of 6 values:
->|   0x00 (HPFloat) |   0x02 (HPFloat) |  0x04 (HPFloat)  |  0x06 (HPFloat)  |  0x08 (HPFloat)  |  0x10 (HPFloat)  |
+>|   0x00 (HPFloat) |   0x02 (HPFloat) |  0x04 (HPFloat)  |  0x06 (HPFloat)  |  0x08 (HPFloat)  |  0x0A (HPFloat)  |
 >| -------------| -------------| -------------| -------------| -------------| -------------|
 >|  P(HPFloat)        |   PD(HPFloat) |  M0(HPFloat)   |  DM0(HPFloat)   |  M1(HPFloat)   |  DM1(HPFloat)   |
 
